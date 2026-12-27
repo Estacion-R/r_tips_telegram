@@ -127,3 +127,44 @@ test_that("tip legacy siempre incluye hashtags", {
   result <- armar_tuit(base)
   expect_match(result, "#RStats")
 })
+
+# ── Regresión issue #8: filas huérfanas del historial (tema/tip NA) ────────────
+
+test_that("seleccionar_tuit nunca devuelve filas con tema/tip NA", {
+  base <- data.frame(
+    tema       = c("paquete", NA, "funcion"),
+    tip        = c("dplyr es increíble", NA, "usá map() para iterar"),
+    autor      = c("Hadley", NA, "Jenny"),
+    web        = c("https://dplyr.tidyverse.org", "https://orfana.example", "https://purrr.tidyverse.org"),
+    cant_tuits = c(1, 1, 1),
+    stringsAsFactors = FALSE
+  )
+  for (i in 1:200) {
+    res <- seleccionar_tuit(base)
+    expect_false(is.na(res$tema))
+    expect_false(is.na(res$tip))
+  }
+})
+
+test_that("armar_tuit falla cerrado con fila NA: error claro, sin postear basura", {
+  base <- data.frame(
+    tema  = NA_character_,
+    tip   = NA_character_,
+    autor = NA_character_,
+    web   = "https://example.com",
+    stringsAsFactors = FALSE
+  )
+  expect_error(armar_tuit(base), "tema/tip NA")
+})
+
+test_that("tema artículo lleva emoji de artículo", {
+  base <- data.frame(
+    tema  = "artículo",
+    tip   = "Un artículo sobre visualización de datos",
+    autor = "Autorx",
+    web   = "https://example.com/articulo",
+    stringsAsFactors = FALSE
+  )
+  result <- armar_tuit(base)
+  expect_match(result, "^\\[ARTÍCULO ")
+})

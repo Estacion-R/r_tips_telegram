@@ -2,6 +2,7 @@ source(here::here("R/00-funciones.R"))
 
 test_that("selecciona el tip con menor cant_tuits", {
   base <- data.frame(
+    tema      = c("recurso", "recurso", "recurso"),
     tip       = c("tip A", "tip B", "tip C"),
     web       = c("a.com", "b.com", "c.com"),
     cant_tuits = c(5, 1, 3),
@@ -14,6 +15,7 @@ test_that("selecciona el tip con menor cant_tuits", {
 
 test_that("en empate selecciona uno de los dos mínimos", {
   base <- data.frame(
+    tema       = c("recurso", "recurso", "recurso"),
     tip        = c("tip A", "tip B", "tip C"),
     web        = c("a.com", "b.com", "c.com"),
     cant_tuits = c(2, 2, 5),
@@ -26,6 +28,7 @@ test_that("en empate selecciona uno de los dos mínimos", {
 
 test_that("devuelve exactamente una fila", {
   base <- data.frame(
+    tema       = c("recurso", "recurso"),
     tip        = c("tip A", "tip B"),
     web        = c("a.com", "b.com"),
     cant_tuits = c(1, 2),
@@ -37,6 +40,7 @@ test_that("devuelve exactamente una fila", {
 
 test_that("no incluye la columna cant_tuits en el resultado", {
   base <- data.frame(
+    tema       = c("recurso", "recurso"),
     tip        = c("tip A", "tip B"),
     web        = c("a.com", "b.com"),
     cant_tuits = c(1, 2),

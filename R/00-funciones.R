@@ -63,7 +63,9 @@ crear_base_historica <- function(){
 
 seleccionar_tuit <- function(base){
   ### Saco al azar uno de esos tuits
+  ### (excluye filas malformadas del historial: tema/tip NA — issue #8)
   base_tuit <- base |>
+    dplyr::filter(!is.na(tema), !is.na(tip)) |>
     dplyr::slice_min(order_by = cant_tuits, n = 2) |>
     dplyr::select(-cant_tuits) |>
     dplyr::sample_n(1)
@@ -86,6 +88,12 @@ armar_tuit <- function(base){
   autor <- base$autor
   web <- base$web
 
+  # Guard: una fila con tema/tip NA no puede armar un tuit (issue #8).
+  # Fallar acá a propósito: mejor un run rojo y visible que postear "[NA] - NA".
+  if (is.na(tema) || is.na(tip)) {
+    stop("armar_tuit(): la fila seleccionada tiene tema/tip NA — no se puede armar el tuit")
+  }
+
   ### unicode source: https://unicode.org/emoji/charts/full-emoji-list.html
   funcion <- "\U0001F6E0"
   recursos <- "\U0001f4da"
@@ -96,6 +104,7 @@ armar_tuit <- function(base){
   shiny <- "\U0001F5A5"
   referente <- "\U0001F9D1 \U0001F468 "
   tidyverse <- "\U0001F9F9"
+  articulo <- "\U0001F4F0"
 
   # Asignar emoji según tema
   if(tema == "funcion"){
@@ -128,6 +137,10 @@ armar_tuit <- function(base){
 
   if(tema == "tidyverse"){
     tema <- glue::glue("{toupper(tema)} {tidyverse}")
+  }
+
+  if(tema == "artículo"){
+    tema <- glue::glue("{toupper(tema)} {articulo}")
   }
 
   hashtag_maxima <- "#RStats #RStatsES #Rtips #DataScience"

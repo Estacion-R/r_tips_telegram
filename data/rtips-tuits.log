@@ -5877,3 +5877,23 @@ Optimiza tu flujo de trabajo y ahorra tiempo en cálculos complejos con {parabar
 ✍🏼 ☓: @Torvaney 
  
 #RStats #RStatsES #Rtips #DataScience
+2026-12-28 20:46:44.351064 [PAQUETE 📦] - 🎨 {plotthis}: ¡Crea gráficos impactantes con facilidad! 📊✨
+
+Con {plotthis}, diseñar gráficos de calidad para publicaciones nunca fue tan sencillo. Este paquete, construido sobre la base de 'ggplot2', amplía sus capacidades para ayudarte a crear visualizaciones complejas y personalizadas.
+
+✨ Características destacadas:
+
+    🖌️ API intuitiva para gráficos con múltiples capas, facetas y anotaciones.
+    📐 Herramientas específicas para Venn diagrams, diagramas aluviales y árboles filogenéticos.
+    🔧 Totalmente compatible y personalizable dentro del ecosistema de 'ggplot2'.
+
+Ideal para investigadores, científicos y cualquier persona que necesite gráficos profesionales sin complicarse.
+
+📍 Descubre más sobre {plotthis} y su API aquí: plotthis en CRAN
+
+¡Lleva tus visualizaciones al siguiente nivel con {plotthis}! 🚀 
+ 
+🌐 https://pwwang.github.io/plotthis/
+✍🏼 Panwen Wang 
+ 
+#RStats #RStatsES #Rtips #DataScience
